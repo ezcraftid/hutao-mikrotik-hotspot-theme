@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />   
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<title>Wangshing Access - Log out</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+    function openLogin() {
+	if (window.name != 'hotspot_logout') return true;
+	open('$(link-login)', '_blank', '');
+	window.close();
+	return false;
+    }
+</script>
+</head>
+
+<body>
+    <!-- Animasi Partikel Hantu/Roh -->
+    <div class="particles">
+        <div class="wisp"></div>
+        <div class="wisp"></div>
+        <div class="wisp"></div>
+        <div class="wisp"></div>
+        <div class="wisp"></div>
+    </div>
+
+    <div class="main">
+        <div class="wrap">
+            <h1>FAREWELL</h1>
+            <p class="subtitle">SEE YOU ON THE OTHER SIDE</p>
+
+            <div class="info">
+                The connection has been severed. Peace be with you.
+            </div>
+
+            <table>  
+                <tr><td>Username</td><td>$(username)</td></tr>
+                <tr><td>Session End</td><td>$(uptime)</td></tr>
+                <tr><td>Data Used</td><td>$(bytes-in-nice) / $(bytes-out-nice)</td></tr>
+            </table>
+
+            <form action="$(link-login)" name="login" onSubmit="return openLogin()">
+                <input type="submit" value="REINCARNATE (LOGIN)" />
+            </form>
+
+            <div class="footer">
+                <p>"Order now, and you'll get a second coffin for half price!"</p>
+                <p class="author">Design by: Deni April Rian Pratama XII TKJ 2</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

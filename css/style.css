@@ -1,0 +1,314 @@
+/* 
+   Hu Tao Premium Theme - Genshin Impact 
+   "Super Duper Bagus Luar Biasa Mantap Keren Slebew Edition"
+   Author: Deni April Rian Pratama XII TKJ 2
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Quicksand:wght@300;400;600&display=swap');
+
+:root {
+    --primary-red: #7A2F2F;
+    --secondary-red: #A33B3B;
+    --accent-gold: #D4AF37;
+    --dark-bg: #121212;
+    --glass-bg: rgba(30, 30, 30, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f0f0f0;
+    --text-muted: #d1d1d1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body, html {
+    height: 100%;
+    overflow: hidden; /* Mencegah scroll saat animasi */
+    background: #121212;
+}
+
+/* Background dengan Overlay Gradient & Gambar */
+body {
+    background: radial-gradient(circle at center, rgba(122, 47, 47, 0.2) 0%, #000 100%), 
+                url('../hu-tao-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Efek Partikel/Roh (Wisps) */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.wisp {
+    position: absolute;
+    bottom: -50px;
+    background: radial-gradient(circle, rgba(255, 100, 100, 0.8) 0%, rgba(122, 47, 47, 0) 70%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatUp 10s infinite ease-in;
+}
+
+.wisp:nth-child(1) { width: 20px; height: 20px; left: 10%; animation-duration: 8s; animation-delay: 0s; }
+.wisp:nth-child(2) { width: 35px; height: 35px; left: 30%; animation-duration: 12s; animation-delay: 2s; }
+.wisp:nth-child(3) { width: 15px; height: 15px; left: 50%; animation-duration: 7s; animation-delay: 4s; }
+.wisp:nth-child(4) { width: 25px; height: 25px; left: 70%; animation-duration: 11s; animation-delay: 1s; }
+.wisp:nth-child(5) { width: 30px; height: 30px; left: 90%; animation-duration: 9s; animation-delay: 3s; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.4; }
+    100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+}
+
+/* Container Utama */
+.main {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Kartu Login Glassmorphism */
+.wrap {
+    width: 360px;
+    padding: 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid rgba(255,255,255,0.2);
+    border-left: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), 
+                0 0 15px rgba(122, 47, 47, 0.3); /* Red glow */
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: cardEntrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes cardEntrance {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Hiasan Bunga Sudut */
+.wrap::after {
+    content: "✿";
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    font-size: 100px;
+    color: rgba(212, 175, 55, 0.05); /* Gold transparan */
+    z-index: -1;
+    transform: rotate(20deg);
+}
+
+.wrap::before {
+    content: "🦋";
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 40px;
+    opacity: 0.1;
+    z-index: -1;
+    filter: grayscale(100%);
+}
+
+/* Typography */
+h1 {
+    font-family: 'Cinzel', serif;
+    color: var(--accent-gold);
+    font-size: 2em;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #ff8e8e;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* Info Box */
+.info {
+    background: rgba(0, 0, 0, 0.3);
+    border-left: 3px solid var(--primary-red);
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 0.85em;
+    color: var(--text-muted);
+    border-radius: 0 5px 5px 0;
+    text-align: left;
+}
+
+.info.alert {
+    border-left-color: #ff4444;
+    background: rgba(255, 0, 0, 0.1);
+    color: #ffcccc;
+}
+
+/* Inputs */
+label {
+    position: relative;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.ico {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    opacity: 0.6;
+    filter: invert(1);
+    transition: opacity 0.3s;
+}
+
+input[type=text], input[type=password] {
+    width: 100%;
+    padding: 12px 20px 12px 50px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid transparent;
+    border-radius: 50px;
+    color: white;
+    font-size: 1em;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input[type=text]:focus, input[type=password]:focus {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+input[type=text]:focus + .ico, input[type=password]:focus + .ico {
+    opacity: 1;
+}
+
+/* Button "Mantap" */
+input[type=submit] {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, var(--primary-red), var(--secondary-red));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(122, 47, 47, 0.4);
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+input[type=submit]:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(122, 47, 47, 0.6), 0 0 20px rgba(212, 175, 55, 0.4);
+    background: linear-gradient(90deg, var(--secondary-red), var(--primary-red));
+}
+
+input[type=submit]:active {
+    transform: translateY(1px);
+}
+
+/* Footer & Credits */
+.footer {
+    margin-top: 30px;
+    font-size: 0.8em;
+    color: #aaa;
+}
+
+.author {
+    margin-top: 10px;
+    font-size: 0.7em;
+    opacity: 0.6;
+    letter-spacing: 1px;
+    color: var(--accent-gold) !important;
+}
+
+a {
+    color: var(--accent-gold);
+    text-decoration: none;
+    position: relative;
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--accent-gold);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Status Table styling */
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+}
+
+table td {
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+table td:first-child {
+    border-radius: 5px 0 0 5px;
+    font-weight: 600;
+    color: var(--accent-gold);
+}
+
+table td:last-child {
+    border-radius: 0 5px 5px 0;
+    text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .wrap {
+        width: 90%;
+        padding: 30px 20px;
+    }
+}
